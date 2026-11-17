@@ -1,7 +1,57 @@
 const projects = [
   {
-    id: "three-card-poker",
+    id: "ky-product-planning",
     index: "01",
+    title: "KY Live Dealer 整體企畫",
+    englishTitle: "Product & System Planning",
+    period: "Product foundation · 2025",
+    categories: ["strategy"],
+    tags: ["API 與錢包", "8 種語系", "11 種幣別", "跨裝置架構"],
+    summary: "從 API、錢包與遊戲大廳開始，建立整體產品的第一版需求基線。",
+    theme: "#8ab0ff",
+    visual: "platform",
+    source: "https://hackmd.io/@RaymondTseng/ryAGvgwOye",
+    stats: [
+      ["02", "Wallet modes"],
+      ["08", "Languages"],
+      ["11", "Currencies"]
+    ],
+    challenge: "在拆解單一遊戲前，產品必須先回答平台如何進出、資金如何串接、桌台如何管理，以及不同語系、幣別和裝置如何共用同一套服務。若缺少這層基線，後續每款遊戲都可能建立在不同假設上。",
+    decisions: [
+      "先定義轉帳錢包與單一錢包兩種 API 模式，以及大廳、指定桌台兩種玩家入口。",
+      "將遊戲別開關、桌台開關、代理返回連結、返利與流水等營運需求納入系統層規格。",
+      "以同一資訊架構串起網頁大廳、單桌、多桌與 Mobile，同時標示視訊、路紙和下注狀態的裝置差異。"
+    ],
+    coverage: "規格涵蓋 8 種語系、11 種幣別、錢包與入口 API、遊戲大廳、網頁版百家樂、PC 多桌、Mobile 大廳／單桌／多桌，以及驗證、回播和好路提示等共通功能。"
+  },
+  {
+    id: "software-service-agreement",
+    index: "02",
+    title: "軟體授權與服務合約",
+    englishTitle: "Software Licence & Service Agreement",
+    period: "Commercial framework · 2025",
+    categories: ["strategy"],
+    tags: ["授權與分授權", "SLA", "智慧財產", "責任與終止"],
+    summary: "把產品合作關係整理成可執行的授權、服務水準與風險邊界。",
+    theme: "#c9c4ff",
+    visual: "contract",
+    source: "https://hackmd.io/@RaymondTseng/BkQNP3W-gl",
+    stats: [
+      ["15", "Main sections"],
+      ["03", "Appendices"],
+      ["99.5%", "Availability target"]
+    ],
+    challenge: "Live Dealer 方案同時牽涉供應方、平台、營運商與終端玩家。授權範圍、費用、區域與合規、保密與智慧財產、服務水準、責任和終止條件若沒有一致結構，產品、商務與法務容易各自採用不同版本。",
+    decisions: [
+      "以定義條款和 15 個主章節建立共同語言，清楚區分授權、分授權、使用限制及各方義務。",
+      "將系統、使用者介面、派生作品、商標與機密資訊的權利邊界分開處理。",
+      "在 SLA 附錄中定義可用性、故障優先級、回應與解決時限，以及未達服務水準時的補償機制。"
+    ],
+    coverage: "合約涵蓋許可、雙方義務、費用支付、期限終止、保密、智慧財產、使用限制、責任與賠償、法遵及爭議處理；三份附錄補充商務條件、遊戲清單與服務水準。"
+  },
+  {
+    id: "three-card-poker",
+    index: "03",
     title: "炸金花",
     englishTitle: "Three Card Poker",
     period: "Live Dealer · 2026",
@@ -26,7 +76,7 @@ const projects = [
   },
   {
     id: "roulette",
-    index: "02",
+    index: "04",
     title: "輪盤",
     englishTitle: "Roulette",
     period: "Live Dealer · 2026",
@@ -51,7 +101,7 @@ const projects = [
   },
   {
     id: "sic-bo",
-    index: "03",
+    index: "05",
     title: "骰寶",
     englishTitle: "Sic Bo",
     period: "Live Dealer · 2026",
@@ -76,7 +126,7 @@ const projects = [
   },
   {
     id: "dragon-tiger",
-    index: "04",
+    index: "06",
     title: "龍虎鬥",
     englishTitle: "Dragon Tiger Fight",
     period: "Live Dealer · 2026",
@@ -101,7 +151,7 @@ const projects = [
   },
   {
     id: "infinite-blackjack",
-    index: "05",
+    index: "07",
     title: "無限二十一點",
     englishTitle: "Infinite Blackjack",
     period: "Live Dealer · 2025",
@@ -126,7 +176,7 @@ const projects = [
   },
   {
     id: "niu-niu",
-    index: "06",
+    index: "08",
     title: "牛牛",
     englishTitle: "Bull Bull · Niu Niu",
     period: "Live Dealer · 2025",
@@ -151,7 +201,7 @@ const projects = [
   },
   {
     id: "sedie",
-    index: "07",
+    index: "09",
     title: "色碟",
     englishTitle: "Sedie",
     period: "Live Dealer · 2025",
