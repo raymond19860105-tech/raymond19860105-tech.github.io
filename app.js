@@ -35,7 +35,7 @@ const projects = [
     summary: "把 0–36 的下注組合、法式快注與統計視圖整合成一致體驗。",
     theme: "#ff7864",
     visual: "roulette",
-    source: "https://hackmd.io/85AxWs1vS4GufhDz-4WTkw",
+    source: "https://hackmd.io/@RaymondTseng/B1fa9h9t1e",
     stats: [
       ["12", "Standard bets"],
       ["05", "French bets"],
@@ -85,7 +85,7 @@ const projects = [
     summary: "對齊主注、旁注、換靴與電子牌同步的完整桌台規則。",
     theme: "#f5c84c",
     visual: "dragon",
-    source: "https://hackmd.io/B9sn_O3ZQiq4EleV1Z2Oww",
+    source: "https://hackmd.io/@RaymondTseng/rJW6jyW4-x",
     stats: [
       ["11", "Bet areas"],
       ["40", "Side-bet cutoff"],
@@ -192,66 +192,31 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
-function projectVisual(project) {
-  if (project.visual === "cards") {
-    return `<div class="visual-content visual-cards" aria-hidden="true"><span>A♠</span><span>K♥</span><span>Q♣</span></div>`;
-  }
-
-  if (project.visual === "dice") {
-    return `<div class="visual-content visual-dice" aria-hidden="true"><span>⚄</span><span>⚅</span><span>⚂</span></div>`;
-  }
-
-  if (project.visual === "roulette") {
-    return `<div class="visual-content visual-roulette" aria-hidden="true"><div><span>0</span><b>17</b><i>32</i><em>●</em></div></div>`;
-  }
-
-  if (project.visual === "dragon") {
-    return `<div class="visual-content visual-dragon" aria-hidden="true"><span>龍</span><b>VS</b><span>虎</span></div>`;
-  }
-
-  if (project.visual === "twentyone") {
-    return `<div class="visual-content visual-twentyone" aria-hidden="true"><strong>21</strong><span>♠</span></div>`;
-  }
-
-  if (project.visual === "bull") {
-    return `<div class="visual-content visual-bull" aria-hidden="true"><span>J</span><span>Q</span><span>K</span><span>10</span><span>A</span></div>`;
-  }
-
-  if (project.visual === "sedie") {
-    return `<div class="visual-content visual-sedie" aria-hidden="true"><span style="--chip:#25a76e">0</span><span style="--chip:#3478e5">1</span><span style="--chip:#3478e5">2</span><span style="--chip:#e2554d">3</span><span style="--chip:#e2554d">4</span></div>`;
-  }
-
-  return `<div class="visual-content visual-private" aria-hidden="true"><strong>⌁</strong><span>Private</span></div>`;
-}
-
 function renderProjects(filter = "all") {
   const visibleProjects = projects.filter((project) => filter === "all" || project.categories.includes(filter));
-  projectGrid.classList.toggle("is-filtered", filter !== "all");
 
   projectGrid.innerHTML = projects
     .map((project) => {
       const hidden = !visibleProjects.includes(project);
       return `
-        <article class="project-card reveal" data-project="${escapeHtml(project.id)}" ${hidden ? "hidden" : ""}>
+        <article class="project-row" data-project="${escapeHtml(project.id)}" ${hidden ? "hidden" : ""}>
           <button class="card-click-target" type="button" data-open-project="${escapeHtml(project.id)}" aria-label="查看 ${escapeHtml(project.title)} 案例"></button>
-          <div class="project-visual" style="--visual-bg:${escapeHtml(project.theme)}">
-            <span class="project-number">CASE ${escapeHtml(project.index)}</span>
-            ${projectVisual(project)}
-          </div>
-          <div class="project-body">
-            <div class="project-meta"><span>${escapeHtml(project.period)}</span><span>Case study</span></div>
+          <span class="project-index">${escapeHtml(project.index)}</span>
+          <div class="project-copy">
             <h3>${escapeHtml(project.title)}<small>${escapeHtml(project.englishTitle)}</small></h3>
             <p class="project-summary">${escapeHtml(project.summary)}</p>
-            <div class="project-tags">${project.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div>
           </div>
-          <span class="project-arrow" aria-hidden="true">↗</span>
+          <div class="project-meta" aria-label="案例重點">
+            ${project.tags.slice(0, 3).map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}
+            <div class="project-result"><strong>${escapeHtml(project.stats[0][0])}</strong><span>${escapeHtml(project.stats[0][1])}</span></div>
+          </div>
+          <span class="project-arrow" aria-hidden="true">→</span>
         </article>
       `;
     })
     .join("");
 
   filterCount.textContent = `${visibleProjects.length} CASE${visibleProjects.length === 1 ? "" : "S"}`;
-  observeRevealElements();
 }
 
 function sourceActions(project) {
@@ -336,31 +301,6 @@ projectDialog.addEventListener("click", (event) => {
     event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom;
   if (clickedBackdrop) projectDialog.close();
 });
-
-let revealObserver;
-
-function observeRevealElements() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
-    document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
-    return;
-  }
-
-  if (!revealObserver) {
-    revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-  }
-
-  document.querySelectorAll(".reveal:not(.is-visible)").forEach((element) => revealObserver.observe(element));
-}
 
 document.querySelector("#currentYear").textContent = new Date().getFullYear();
 renderProjects();
