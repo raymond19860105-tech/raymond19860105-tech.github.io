@@ -50,8 +50,33 @@ const projects = [
     coverage: "合約涵蓋許可、雙方義務、費用支付、期限終止、保密、智慧財產、使用限制、責任與賠償、法遵及爭議處理；三份附錄補充商務條件、遊戲清單與服務水準。"
   },
   {
-    id: "three-card-poker",
+    id: "sports-operations-report",
     index: "03",
+    title: "體育營運月報",
+    englishTitle: "Sports Operations Report",
+    period: "Operations & analytics · Oct 2023",
+    categories: ["operations"],
+    tags: ["月度營運", "風控管理", "代理成長", "事故資損"],
+    summary: "把產品進度、風控、代理表現與資損事件整理成月度營運決策。",
+    theme: "#ffba66",
+    visual: "operations",
+    sourceStatus: "原始月報含內部營運資料，未公開下載",
+    stats: [
+      ["8,928萬", "October turnover"],
+      ["9,089", "Active members"],
+      ["11.7%", "Risk-account share"]
+    ],
+    challenge: "體育營運同時包含前端客製化、後台計算、代理串接、日常風控與事故處理。若只分開回報任務與數據，團隊很難判斷成長、風險和開發優先順序之間的關係。",
+    decisions: [
+      "以季度里程碑、當月完成、進行中與次月任務四個層級整理產品和營運進度。",
+      "用近三個月流水、輸贏與活躍會員比較趨勢，再拆解主要代理的活躍與投注變化。",
+      "將維護與拉單異常換算成資損金額和占比，連結到資料庫效能優化與客服溝通機制。"
+    ],
+    coverage: "月報涵蓋體育前端客製化、後台有效投注計算、代理接入、1,065 個風控帳號、三個月營運數據、144 萬資損事件、主要代理成長，以及次月 5% 流水成長預測。"
+  },
+  {
+    id: "three-card-poker",
+    index: "04",
     title: "炸金花",
     englishTitle: "Three Card Poker",
     period: "Live Dealer · 2026",
@@ -76,7 +101,7 @@ const projects = [
   },
   {
     id: "roulette",
-    index: "04",
+    index: "05",
     title: "輪盤",
     englishTitle: "Roulette",
     period: "Live Dealer · 2026",
@@ -101,7 +126,7 @@ const projects = [
   },
   {
     id: "sic-bo",
-    index: "05",
+    index: "06",
     title: "骰寶",
     englishTitle: "Sic Bo",
     period: "Live Dealer · 2026",
@@ -126,7 +151,7 @@ const projects = [
   },
   {
     id: "dragon-tiger",
-    index: "06",
+    index: "07",
     title: "龍虎鬥",
     englishTitle: "Dragon Tiger Fight",
     period: "Live Dealer · 2026",
@@ -151,7 +176,7 @@ const projects = [
   },
   {
     id: "infinite-blackjack",
-    index: "07",
+    index: "08",
     title: "無限二十一點",
     englishTitle: "Infinite Blackjack",
     period: "Live Dealer · 2025",
@@ -176,7 +201,7 @@ const projects = [
   },
   {
     id: "niu-niu",
-    index: "08",
+    index: "09",
     title: "牛牛",
     englishTitle: "Bull Bull · Niu Niu",
     period: "Live Dealer · 2025",
@@ -201,7 +226,7 @@ const projects = [
   },
   {
     id: "sedie",
-    index: "09",
+    index: "10",
     title: "色碟",
     englishTitle: "Sedie",
     period: "Live Dealer · 2025",
@@ -272,6 +297,14 @@ function renderProjects(filter = "all") {
 function sourceActions(project) {
   if (project.source) {
     return `<a class="button button-primary" href="${escapeHtml(project.source)}" target="_blank" rel="noreferrer">閱讀原始規格 <span aria-hidden="true">↗</span></a>`;
+  }
+
+  if (project.sourceStatus) {
+    return `<span class="source-status">${escapeHtml(project.sourceStatus)}</span>`;
+  }
+
+  if (!Array.isArray(project.sources)) {
+    return `<span class="source-status">原始文件未公開</span>`;
   }
 
   return project.sources
