@@ -11,6 +11,20 @@ const projects = [
     theme: "#8ab0ff",
     visual: "platform",
     source: "https://hackmd.io/@RaymondTseng/ryAGvgwOye",
+    media: [
+      {
+        src: "assets/videos/ky-live-gameplay.mp4",
+        poster: "assets/images/ky-live-gameplay-poster.svg",
+        label: "百家樂遊戲實機畫面",
+        caption: "Live Dealer 桌台、下注區與路紙在同一畫面中的實際呈現。"
+      },
+      {
+        src: "assets/videos/ky-live-onsite-demo.mp4",
+        poster: "assets/images/ky-live-onsite-poster.svg",
+        label: "現場操作與版本驗證",
+        caption: "以實機環境確認登入、桌台載入與投注流程。"
+      }
+    ],
     stats: [
       ["02", "Wallet modes"],
       ["08", "Languages"],
@@ -315,6 +329,36 @@ function sourceActions(project) {
     .join("");
 }
 
+function projectMedia(project) {
+  if (!Array.isArray(project.media) || project.media.length === 0) return "";
+
+  return `
+    <section class="dialog-media" aria-labelledby="dialogMediaTitle">
+      <div class="dialog-media-heading">
+        <p class="eyebrow">Product footage</p>
+        <h3 id="dialogMediaTitle">遊戲畫面</h3>
+      </div>
+      <div class="dialog-media-grid">
+        ${project.media
+          .map(
+            (media) => `
+              <figure>
+                <div class="video-frame">
+                  <video controls playsinline preload="metadata" poster="${escapeHtml(media.poster)}" aria-label="${escapeHtml(media.label)}">
+                    <source src="${escapeHtml(media.src)}" type="video/mp4" />
+                    您的瀏覽器不支援影片播放。
+                  </video>
+                </div>
+                <figcaption><strong>${escapeHtml(media.label)}</strong><span>${escapeHtml(media.caption)}</span></figcaption>
+              </figure>
+            `
+          )
+          .join("")}
+      </div>
+    </section>
+  `;
+}
+
 function openProject(projectId) {
   const project = projects.find((item) => item.id === projectId);
   if (!project) return;
@@ -339,6 +383,7 @@ function openProject(projectId) {
           )
           .join("")}
       </div>
+      ${projectMedia(project)}
       <section class="dialog-section">
         <h3>Challenge</h3>
         <p>${escapeHtml(project.challenge)}</p>
@@ -377,6 +422,13 @@ projectGrid.addEventListener("click", (event) => {
 });
 
 dialogClose.addEventListener("click", () => projectDialog.close());
+
+projectDialog.addEventListener("close", () => {
+  projectDialog.querySelectorAll("video").forEach((video) => {
+    video.pause();
+    video.currentTime = 0;
+  });
+});
 
 projectDialog.addEventListener("click", (event) => {
   const bounds = projectDialog.getBoundingClientRect();

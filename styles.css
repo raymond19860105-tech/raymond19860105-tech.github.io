@@ -194,6 +194,55 @@ button {
   font-size: 0.88rem;
 }
 
+.showreel-section {
+  padding-block: 56px clamp(88px, 11vw, 136px);
+}
+
+.showreel-heading {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(280px, 0.65fr);
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 28px;
+}
+
+.showreel-heading .eyebrow {
+  margin-bottom: 14px;
+}
+
+.showreel-heading h2 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  font-weight: 680;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.showreel-heading > p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.video-frame {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #090909;
+}
+
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #090909;
+  object-fit: cover;
+}
+
+.video-frame-featured {
+  box-shadow: 0 24px 70px rgb(20 20 20 / 0.11);
+}
+
 .work-section,
 .expertise-section,
 .process-section {
@@ -617,6 +666,54 @@ button {
   text-transform: uppercase;
 }
 
+.dialog-media {
+  margin-bottom: 38px;
+}
+
+.dialog-media-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.dialog-media-heading .eyebrow {
+  margin: 0;
+}
+
+.dialog-media-heading h3 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.dialog-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dialog-media figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.dialog-media figcaption {
+  display: grid;
+  gap: 3px;
+  margin-top: 10px;
+}
+
+.dialog-media figcaption strong {
+  font-size: 0.88rem;
+}
+
+.dialog-media figcaption span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
 .dialog-section {
   display: grid;
   grid-template-columns: 140px 1fr;
@@ -721,6 +818,14 @@ button {
     display: block;
   }
 
+  .showreel-heading {
+    display: block;
+  }
+
+  .showreel-heading > p {
+    margin-top: 18px;
+  }
+
   .section-heading .eyebrow {
     margin-bottom: 16px;
   }
@@ -739,6 +844,10 @@ button {
 
   .project-result {
     display: none;
+  }
+
+  .dialog-media-grid {
+    grid-template-columns: 1fr;
   }
 
   .expertise-grid,
@@ -786,6 +895,10 @@ button {
 
   .hero h1 {
     font-size: clamp(2.65rem, 13vw, 4rem);
+  }
+
+  .showreel-section {
+    padding-top: 32px;
   }
 
   .filter-bar {
