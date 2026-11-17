@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Raymond Tseng 的產品規格作品集，聚焦 Live Dealer 遊戲、複雜規則建模、跨裝置體驗與中英雙語交付。"
+    />
+    <meta name="theme-color" content="#0b0d12" />
+    <title>Raymond Tseng — Product Specification Portfolio</title>
+    <link rel="stylesheet" href="styles.css?v=20261117-portfolio" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">跳到主要內容</a>
+
+    <header class="site-header" id="top">
+      <a class="brand" href="#top" aria-label="Raymond Tseng 首頁">
+        <span class="brand-mark">R<span>/</span>T</span>
+        <span class="brand-copy">
+          <strong>Raymond Tseng</strong>
+          <small>Product Specification</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主要導覽">
+        <a href="#work">作品</a>
+        <a href="#capabilities">能力</a>
+        <a href="#process">方法</a>
+        <a href="#about">關於</a>
+      </nav>
+
+      <a class="header-link" href="https://hackmd.io/@RaymondTseng" target="_blank" rel="noreferrer">
+        HackMD <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main id="mainContent">
+      <section class="hero section-shell" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="kicker"><span></span> Product system designer · Live Dealer</p>
+          <h1 id="heroTitle">
+            把複雜遊戲規則，<br />
+            變成團隊能<span>落地</span>的產品語言。
+          </h1>
+          <p class="hero-lead">
+            我將賠率、牌型、路紙、開牌狀態與跨裝置差異，整理成清楚、可驗證、能直接交付設計與工程的產品規格。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">瀏覽精選案例 <span aria-hidden="true">↓</span></a>
+            <a class="button button-ghost" href="https://hackmd.io/@RaymondTseng" target="_blank" rel="noreferrer">查看原始文件</a>
+          </div>
+        </div>
+
+        <div class="hero-system" aria-label="產品規格系統示意">
+          <div class="system-orbit orbit-one"></div>
+          <div class="system-orbit orbit-two"></div>
+          <div class="system-core">
+            <span>SPEC</span>
+            <strong>→</strong>
+            <span>SHIP</span>
+          </div>
+          <div class="system-node node-rules"><b>01</b><span>Rules</span></div>
+          <div class="system-node node-flow"><b>02</b><span>Flow</span></div>
+          <div class="system-node node-states"><b>03</b><span>States</span></div>
+          <div class="system-node node-handoff"><b>04</b><span>Handoff</span></div>
+        </div>
+
+        <dl class="hero-metrics" aria-label="作品集摘要">
+          <div><dt>07</dt><dd>份遊戲產品規格</dd></div>
+          <div><dt>03</dt><dd>單桌・多桌・行動端</dd></div>
+          <div><dt>02</dt><dd>中英雙語交付</dd></div>
+          <div><dt>60</dt><dd>局路紙資料模型</dd></div>
+        </dl>
+      </section>
+
+      <section class="work-section section-shell" id="work" aria-labelledby="workTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Selected work · 2025–2026</p>
+            <h2 id="workTitle">精選產品規格</h2>
+          </div>
+          <p>從核心遊戲規則到多桌與行動版狀態，案例著重「怎麼把模糊需求轉成可驗證的決策」。</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="篩選作品">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="filter-button" type="button" data-filter="card">牌類遊戲</button>
+          <button class="filter-button" type="button" data-filter="table">桌面遊戲</button>
+          <button class="filter-button" type="button" data-filter="roadmap">路紙系統</button>
+          <span class="filter-count" id="filterCount" aria-live="polite"></span>
+        </div>
+
+        <div class="project-grid" id="projectGrid"></div>
+      </section>
+
+      <section class="capability-section section-shell" id="capabilities" aria-labelledby="capabilityTitle">
+        <div class="section-heading inverse">
+          <div>
+            <p class="eyebrow">What I deliver</p>
+            <h2 id="capabilityTitle">不是文件而已，<br />是可執行的共同理解。</h2>
+          </div>
+          <p>規格的價值，在於讓產品、設計、前後端與 QA 對同一個結果有一致判斷。</p>
+        </div>
+
+        <div class="capability-grid">
+          <article>
+            <span class="capability-index">01</span>
+            <h3>規則建模</h3>
+            <p>把牌型、賠率、優先序、例外與結算條件拆成可追蹤的判斷模型。</p>
+            <ul><li>Hand ranking</li><li>Payout matrix</li><li>Edge cases</li></ul>
+          </article>
+          <article>
+            <span class="capability-index">02</span>
+            <h3>狀態與流程</h3>
+            <p>定義下注、倒數、開牌、結算與回播等狀態，補齊畫面間的轉換邏輯。</p>
+            <ul><li>State machine</li><li>Interaction flow</li><li>Replay</li></ul>
+          </article>
+          <article>
+            <span class="capability-index">03</span>
+            <h3>跨裝置體驗</h3>
+            <p>同步考量 PC、行動版與多桌模式，不讓版型差異改變遊戲規則。</p>
+            <ul><li>PC / Mobile</li><li>Multi-table</li><li>Responsive states</li></ul>
+          </article>
+          <article>
+            <span class="capability-index">04</span>
+            <h3>雙語交付</h3>
+            <p>以中英對照降低跨國協作成本，統一功能名詞、按鈕與結果文案。</p>
+            <ul><li>ZH / EN</li><li>Terminology</li><li>Handoff notes</li></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="process-section section-shell" id="process" aria-labelledby="processTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Working method</p>
+            <h2 id="processTitle">從一條規則，到完整體驗。</h2>
+          </div>
+          <p>我用一致的結構處理每一款遊戲，確保高複雜度不會變成溝通成本。</p>
+        </div>
+
+        <ol class="process-list">
+          <li>
+            <span>01</span>
+            <div><h3>拆解 Domain</h3><p>盤點角色、注區、牌型、賠率、路紙與資料來源，先建立共同詞彙。</p></div>
+            <b>Frame</b>
+          </li>
+          <li>
+            <span>02</span>
+            <div><h3>定義規則與例外</h3><p>將勝負、派彩與邊界情境寫成可測試條件，避免只描述理想流程。</p></div>
+            <b>Model</b>
+          </li>
+          <li>
+            <span>03</span>
+            <div><h3>映射畫面狀態</h3><p>對齊單桌、多桌、PC 與 Mobile 的顯示時機、動畫層級和互動限制。</p></div>
+            <b>Map</b>
+          </li>
+          <li>
+            <span>04</span>
+            <div><h3>交付與驗證</h3><p>以雙語表格、範例與驗收情境，讓設計、工程和 QA 能快速確認結果。</p></div>
+            <b>Ship</b>
+          </li>
+        </ol>
+      </section>
+
+      <section class="about-section section-shell" id="about" aria-labelledby="aboutTitle">
+        <div class="about-card">
+          <p class="eyebrow">About the work</p>
+          <h2 id="aboutTitle">產品規格的終點，<br />不是寫完，是<span>做對</span>。</h2>
+          <p>
+            這套作品涵蓋卡牌、骰類與路紙型遊戲，從特殊牌型、動態派彩，到 60 局統計與多桌顯示。我的角色是把規則裡的隱性知識，轉成團隊可以共同驗證的產品系統。
+          </p>
+          <div class="about-tags" aria-label="專業領域">
+            <span>Product Specification</span><span>Game UX</span><span>System Thinking</span><span>Bilingual Documentation</span>
+          </div>
+        </div>
+        <aside class="contact-card">
+          <p>想看完整規格？</p>
+          <h3>從原始文件開始。</h3>
+          <a class="button button-light" href="https://hackmd.io/@RaymondTseng" target="_blank" rel="noreferrer">前往 Raymond 的 HackMD <span aria-hidden="true">↗</span></a>
+          <small>部分案例因文件權限僅呈現作品摘要。</small>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell">
+      <div class="brand-mark">R<span>/</span>T</div>
+      <p>Product systems for complex play.</p>
+      <p>© <span id="currentYear"></span> Raymond Tseng</p>
+    </footer>
+
+    <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
+      <button class="dialog-close" id="dialogClose" type="button" aria-label="關閉案例">×</button>
+      <div id="dialogContent"></div>
+    </dialog>
+
+    <script src="app.js?v=20261117-portfolio"></script>
+  </body>
+</html>
