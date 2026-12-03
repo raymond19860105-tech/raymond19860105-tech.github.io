@@ -453,6 +453,7 @@ button {
 }
 
 .work-section,
+.ai-projects-section,
 .expertise-section,
 .process-section {
   padding-block: clamp(80px, 10vw, 128px);
@@ -643,8 +644,36 @@ button {
   color: var(--accent);
 }
 
+.ai-projects-section,
 .expertise-section {
   border-top: 1px solid var(--line);
+}
+
+.ai-project-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-block: 1px solid var(--line);
+  list-style: none;
+}
+
+.ai-project-list li {
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.ai-project-list li + li {
+  border-left: 1px solid var(--line);
+}
+
+.ai-project-list h3 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+}
+
+.ai-project-list p {
+  margin: 0;
+  color: var(--muted);
 }
 
 .expertise-section .section-heading,
@@ -1087,6 +1116,15 @@ button {
   .expertise-grid,
   .process-list {
     grid-template-columns: 1fr;
+  }
+
+  .ai-project-list {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-project-list li + li {
+    border-top: 1px solid var(--line);
+    border-left: 0;
   }
 
   .expertise-grid article,
